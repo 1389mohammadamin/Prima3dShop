@@ -31,6 +31,16 @@
     });
 </script>
 
+<script>
+    var galleryInput = document.getElementById('gallery-images');
+    if (galleryInput) {
+        galleryInput.addEventListener('change', function() {
+            var names = Array.from(this.files).map(function(file) { return file.name; });
+            document.getElementById('gallery-file-names').textContent =
+                names.length ? names.length + ' تصویر انتخاب شد: ' + names.join('، ') : '';
+        });
+    }
+</script>
 {% endblock %}
 
 {% block content %}
@@ -120,8 +130,29 @@
                         انتخاب و آپلود عکس
                         <input id="image" name="image" type="file" accept="image/*" class="sr-only">
                     </label>
-                    <p class="text-xs text-gray-500 mt-3">فرمت‌های مجاز: JPG, PNG, WEBP (حداکثر ۲ مگابایت)</p>
+                    <p class="text-xs text-gray-500 mt-3">تصویر اصلی محصول | JPG, PNG, WEBP</p>
                     <p id="file-name" class="text-sm text-emerald-600 font-semibold mt-2 hidden"></p>
+                </div>
+
+                <div class="bg-gray-50 border-2 border-dashed border-emerald-200 rounded-2xl p-6">
+                    <label class="block text-sm font-semibold mb-3 text-gray-700">تصاویر گالری محصول</label>
+                    <input id="gallery-images" name="gallery_images" type="file" accept="image/*" multiple
+                           class="block w-full text-sm text-gray-600 file:ml-3 file:rounded-lg file:border-0 file:bg-emerald-600 file:px-4 file:py-2 file:font-bold file:text-white hover:file:bg-emerald-700">
+                    <p class="text-xs text-gray-500 mt-2">می‌توانی چند تصویر را هم‌زمان انتخاب کنی.</p>
+                    <p id="gallery-file-names" class="text-sm text-emerald-700 mt-2"></p>
+                    {% if product and product.gallery_images %}
+                    <div class="grid grid-cols-3 gap-3 mt-4">
+                        {% for gallery_image in product.gallery_images|sort(attribute='display_order') %}
+                        <div class="relative">
+                            <img src="{{ gallery_image.image_url }}" alt="تصویر گالری {{ loop.index }}" class="w-full h-24 object-cover rounded-lg border">
+                            <form method="POST" action="/admin/gallery-image/{{ gallery_image.id }}/delete"
+                                  onsubmit="return confirm('این تصویر از گالری حذف شود؟');" class="mt-1">
+                                <button type="submit" class="w-full text-xs bg-red-50 text-red-600 rounded-md py-1 hover:bg-red-100">حذف تصویر</button>
+                            </form>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
                 </div>
 
                 <div class="bg-gray-50 p-5 rounded-2xl border border-gray-200 space-y-3">
