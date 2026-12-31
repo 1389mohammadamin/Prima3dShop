@@ -1060,6 +1060,23 @@ def admin_product_create():
             )
             
             db.session.add(product)
+            db.session.flush()
+
+            # ذخیره تصاویر گالری انتخاب‌شده هنگام ساخت محصول
+            gallery_files = request.files.getlist('gallery_images')
+            upload_dir = os.path.join('app', 'interfaces', 'static', 'images', 'products')
+            os.makedirs(upload_dir, exist_ok=True)
+            for gallery_file in gallery_files:
+                if gallery_file and gallery_file.filename:
+                    ext = os.path.splitext(gallery_file.filename)[1].lower()
+                    gallery_filename = f"gallery_{uuid.uuid4().hex[:12]}{ext}"
+                    gallery_file.save(os.path.join(upload_dir, gallery_filename))
+                    db.session.add(ProductImage(
+                        product_id=product.id,
+                        image_url=f"/static/images/products/{gallery_filename}",
+                        display_order=ProductImage.query.filter_by(product_id=product.id).count()
+                    ))
+
             db.session.commit()
             
             flash('✅ محصول با موفقیت اضافه شد!', 'success')
@@ -1115,18 +1132,29 @@ def admin_product_edit(product_id):
             product.is_available = request.form.get('in_stock') == '1'
             product.status = 'published' if request.form.get('is_active') == '1' else 'draft'
             
-            # آپلود عکس جدید
+            # آپلود عکس اصلی جدید و تصاویر گالری
             image = request.files.get('image')
-            if image and image.filename != '':
-                upload_dir = os.path.join('app', 'interfaces', 'static', 'images', 'products')
-                os.makedirs(upload_dir, exist_ok=True)
+            upload_dir = os.path.join('app', 'interfaces', 'static', 'images', 'products')
+            os.makedirs(upload_dir, exist_ok=True)
+            if image and image.filename:
                 ext = os.path.splitext(image.filename)[1].lower()
                 filename = f"{uuid.uuid4().hex[:10]}{ext}"
                 filepath = os.path.join(upload_dir, filename)
                 image.save(filepath)
                 product.image_url = f"/static/images/products/{filename}"
-                print(f"✅ عکس آپدیت شد: {filepath}")
-            
+
+            gallery_files = request.files.getlist('gallery_images')
+            for gallery_file in gallery_files:
+                if gallery_file and gallery_file.filename:
+                    ext = os.path.splitext(gallery_file.filename)[1].lower()
+                    gallery_filename = f"gallery_{uuid.uuid4().hex[:12]}{ext}"
+                    gallery_file.save(os.path.join(upload_dir, gallery_filename))
+                    db.session.add(ProductImage(
+                        product_id=product.id,
+                        image_url=f"/static/images/products/{gallery_filename}",
+                        display_order=ProductImage.query.filter_by(product_id=product.id).count()
+                    ))
+
             db.session.commit()
             flash('✅ محصول با موفقیت ویرایش شد!', 'success')
             return redirect(url_for('admin_products'))
