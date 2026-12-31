@@ -42,7 +42,7 @@
     </div>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
         {% for product in best_sellers %}
-        <div class="product-card fade-in-up delay-{{ loop.index % 4 + 1 }}">
+        <a href="/product/{{ product.id }}" class="product-card block text-inherit no-underline fade-in-up delay-{{ loop.index % 4 + 1 }}">
             <div class="card-image">
                 {% if product.image_url %}
                 <img src="{{ product.image_url }}" alt="{{ product.name }}">
@@ -53,15 +53,13 @@
                 {% endif %}
             </div>
             <div class="p-3 md:p-4">
-                <a href="/product/{{ product.id }}">
-                    <h3 class="font-semibold text-sm md:text-base hover:text-blue-600 transition line-clamp-1">{{ product.name }}</h3>
-                </a>
+                <h3 class="font-semibold text-sm md:text-base hover:text-blue-600 transition line-clamp-1">{{ product.name }}</h3>
                 <div class="flex justify-between items-center mt-2">
                     <span class="text-sm md:text-lg font-bold text-blue-600">{{ product.price|format_currency }}</span>
                     <span class="text-xs text-gray-400">{{ product.sales_count }} فروش</span>
                 </div>
             </div>
-        </div>
+        </a>
         {% endfor %}
     </div>
 </section>
@@ -76,7 +74,7 @@
     </div>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
         {% for product in latest_products %}
-        <div class="product-card scale-in delay-{{ loop.index % 4 + 1 }}">
+        <a href="/product/{{ product.id }}" class="product-card block text-inherit no-underline scale-in delay-{{ loop.index % 4 + 1 }}">
             <div class="card-image">
                 {% if product.image_url %}
                 <img src="{{ product.image_url }}" alt="{{ product.name }}">
@@ -87,15 +85,13 @@
                 {% endif %}
             </div>
             <div class="p-3 md:p-4">
-                <a href="/product/{{ product.id }}">
-                    <h3 class="font-semibold text-sm md:text-base hover:text-blue-600 transition line-clamp-1">{{ product.name }}</h3>
-                </a>
+                <h3 class="font-semibold text-sm md:text-base hover:text-blue-600 transition line-clamp-1">{{ product.name }}</h3>
                 <div class="flex justify-between items-center mt-2">
                     <span class="text-sm md:text-lg font-bold text-blue-600">{{ product.price|format_currency }}</span>
                     <span class="text-xs text-gray-400">{{ product.quantity }} عدد</span>
                 </div>
             </div>
-        </div>
+        </a>
         {% endfor %}
     </div>
 </section>
