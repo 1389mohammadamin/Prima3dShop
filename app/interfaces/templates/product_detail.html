@@ -4,12 +4,30 @@
 <div class="max-w-6xl mx-auto mt-6">
     <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
         <div class="md:flex">
-            <!-- تصویر محصول -->
-            <div class="md:w-1/2 h-[400px] md:h-[600px] bg-gray-50 flex items-center justify-center p-6 border-b md:border-b-0 md:border-l border-gray-100">
-                {% if product.image_url %}
-                    <img src="{{ product.image_url }}" alt="{{ product.name }}" class="w-full h-full object-contain drop-shadow-lg">
-                {% else %}
+            <!-- گالری تصاویر محصول -->
+            <div class="md:w-1/2 p-6 border-b md:border-b-0 md:border-l border-gray-100">
+                {% set gallery = product.gallery_images|sort(attribute='display_order') %}
+                {% set main_image = product.image_url or (gallery[0].image_url if gallery else none) %}
+                <div class="h-[400px] md:h-[520px] bg-gray-50 rounded-xl flex items-center justify-center overflow-hidden">
+                    {% if main_image %}
+                    <img id="product-main-image" src="{{ main_image }}" alt="{{ product.name }}" class="w-full h-full object-contain drop-shadow-lg">
+                    {% else %}
                     <i class="fas fa-cube text-9xl text-gray-300"></i>
+                    {% endif %}
+                </div>
+                {% if product.image_url or gallery %}
+                <div class="flex gap-3 overflow-x-auto mt-4 pb-2">
+                    {% if product.image_url %}
+                    <button type="button" onclick="changeProductImage(this)" class="gallery-thumb shrink-0 w-20 h-20 rounded-lg border-2 border-emerald-500 overflow-hidden">
+                        <img src="{{ product.image_url }}" alt="تصویر اصلی" class="w-full h-full object-cover">
+                    </button>
+                    {% endif %}
+                    {% for gallery_image in gallery %}
+                    <button type="button" onclick="changeProductImage(this)" class="gallery-thumb shrink-0 w-20 h-20 rounded-lg border-2 border-transparent hover:border-emerald-400 overflow-hidden">
+                        <img src="{{ gallery_image.image_url }}" alt="تصویر {{ loop.index }}" class="w-full h-full object-cover">
+                    </button>
+                    {% endfor %}
+                </div>
                 {% endif %}
             </div>
 
@@ -105,6 +123,19 @@
 </div>
 
 <script>
+    function changeProductImage(button) {
+        var image = button.querySelector('img');
+        var mainImage = document.getElementById('product-main-image');
+        if (!image || !mainImage) return;
+        mainImage.src = image.src;
+        document.querySelectorAll('.gallery-thumb').forEach(function(item) {
+            item.classList.remove('border-emerald-500');
+            item.classList.add('border-transparent');
+        });
+        button.classList.remove('border-transparent');
+        button.classList.add('border-emerald-500');
+    }
+
     function selectVariant(btn, variantId, value, priceAdjustment) {
         var buttons = document.querySelectorAll('.variant-btn');
         for (var i = 0; i < buttons.length; i++) {
