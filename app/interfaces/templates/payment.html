@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}پرداخت سفارش - پریما استور{% endblock %}
+{% block title %}پرداخت سفارش - NAVAMD{% endblock %}
 {% block content %}
 <div class="max-w-3xl mx-auto">
     <div class="bg-white rounded-2xl shadow-lg p-8">
@@ -26,11 +26,11 @@
 
             <div class="space-y-4">
                 <div class="bg-white rounded-lg p-4 border">
-                    <p class="text-sm text-gray-500 mb-1">شماره حساب</p>
+                    <p class="text-sm text-gray-500 mb-1">شماره کارت</p>
                     <div class="flex items-center justify-between gap-3 flex-wrap">
                         <div>
-                            <p class="text-2xl font-bold text-gray-800 tracking-wider" dir="ltr">6219861862220273</p>
-                            <p class="text-sm text-emerald-600 font-semibold mt-1">به نام: مسعود کریمیان مهربان</p>
+                            <p class="text-2xl font-bold text-gray-800 tracking-wider" dir="ltr">6037997342132454</p>
+                            <p class="text-sm text-emerald-600 font-semibold mt-1">به نام: حمید خلیلی</p>
                         </div>
                         <button onclick="copyAccount()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition flex items-center gap-2">
                             <i class="fas fa-copy"></i>
@@ -42,7 +42,7 @@
                 <div class="bg-white rounded-lg p-4 border">
                     <p class="text-sm text-gray-500 mb-1">آیدی برای ارسال فیش</p>
                     <div class="flex items-center justify-between gap-3 flex-wrap">
-                        <p class="text-2xl font-bold text-gray-800" dir="ltr">@prima3dstore</p>
+                        <p class="text-2xl font-bold text-gray-800" dir="ltr">@Navamd</p>
                         <button onclick="copyId()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg hover:bg-emerald-700 transition flex items-center gap-2">
                             <i class="fas fa-copy"></i>
                             <span>کپی</span>
@@ -59,7 +59,7 @@
                 راهنمای پرداخت
             </h3>
             <ol class="list-decimal list-inside space-y-2 text-gray-700 text-sm">
-                <li>مبلغ <strong class="text-emerald-600">{{ order.total_amount|format_currency }}</strong> را به شماره حساب بالا واریز کنید.</li>
+                <li>مبلغ <strong class="text-emerald-600">{{ order.total_amount|format_currency }}</strong> را به شماره کارت بالا واریز کنید.</li>
                 <li>پس از واریز، <strong>عکس فیش پرداخت</strong> را در پیام‌رسان‌های زیر برای ما ارسال کنید.</li>
                 <li>حتماً <strong>شماره سفارش ({{ order.order_number }})</strong> را در پیام خود ذکر کنید.</li>
                 <li>پس از تأیید، سفارش شما در اسرع وقت پردازش می‌شود.</li>
@@ -68,16 +68,7 @@
 
         <!-- دکمه‌های ارسال فیش -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
-            <a href="https://ble.ir/prima3dstore" target="_blank"
-               class="flex items-center justify-center gap-3 bg-emerald-500 text-white px-6 py-4 rounded-xl hover:bg-emerald-600 transition font-bold text-lg shadow-lg hover:shadow-xl">
-                <i class="fas fa-comments text-2xl"></i>
-                <span>ارسال فیش در بله</span>
-            </a>
-            <a href="https://t.me/prima3dstore" target="_blank"
-               class="flex items-center justify-center gap-3 bg-sky-500 text-white px-6 py-4 rounded-xl hover:bg-sky-600 transition font-bold text-lg shadow-lg hover:shadow-xl">
-                <i class="fab fa-telegram text-2xl"></i>
-                <span>ارسال فیش در تلگرام</span>
-            </a>
+            <a href="https://ble.ir/Navamd" target="_blank" rel="noopener" class="md:col-span-2 flex items-center justify-center gap-3 bg-blue-800 text-white px-6 py-4 rounded-xl hover:bg-blue-900 transition font-bold text-lg shadow-lg"><i class="fas fa-comments text-2xl"></i><span>ارسال فیش در بله @Navamd</span></a>
         </div>
 
         <!-- ===== بخش فیش پرداخت ===== -->
@@ -158,12 +149,12 @@
 
 <script>
     function copyAccount() {
-        navigator.clipboard.writeText('6219861862220273');
-        alert('✅ شماره حساب کپی شد!');
+        navigator.clipboard.writeText('6037997342132454');
+        alert('✅ شماره کارت کپی شد!');
     }
 
     function copyId() {
-        navigator.clipboard.writeText('prima3dstore');
+        navigator.clipboard.writeText('Navamd');
         alert('✅ آیدی کپی شد!');
     }
 </script>
